@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape in 60 — Retro Pixel Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="crt-on">
+  <!-- CRT Overlay (toggled by PIXEL EDITION button) -->
+  <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
+  <div id="vignette" class="vignette" aria-hidden="true"></div>
+  <div id="bg-grid" class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <a href="#home" class="brand" id="brand-home" aria-label="Escape in 60 Home">
+      <span class="brand-badge">E60</span>
+      <span class="brand-text">
+        <span class="brand-top">MLSC</span>
+        <span class="brand-sub">MAKEATHON 9.0</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" id="btn-crt" class="pill-btn crt-pill" title="Toggle CRT scanlines & retro glow" aria-pressed="true">
+        <span class="dot"></span>
+        <span>PIXEL CRT</span>
+      </button>
+      <button type="button" id="btn-sound" class="icon-btn" title="Toggle sound" aria-label="Toggle sound" aria-pressed="true">
+        <span id="sound-icon">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== HOME VIEW ==================== -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <div class="flip-scene">
+      <div id="flip-card" class="flip-card">
+      <div id="flip-front" class="flip-face flip-front">
+      <div class="home-grid">
+        <div class="home-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            MLSC PRESENTS · MAKEATHON 9.0
+          </div>
+
+          <h1 class="pixel-title">
+            ESCAPE<br />
+            IN <span class="accent-cyan">60</span><span class="accent-gold">.</span>
+          </h1>
+
+          <p class="tagline">
+            Collect the keys. Unlock the portal. Beat the clock.<br />
+            <span class="tagline-sub">Now with 2.5D depth, custom pixel sprites &amp; arcade CRT mode.</span>
+          </p>
+
+          <div class="cta-row">
+            <button type="button" id="btn-play-home" class="btn btn-primary">
+              <span>PLAY NOW</span> <span class="btn-arrow">↗</span>
+            </button>
+            <button type="button" id="btn-how-home" class="btn btn-secondary">
+              <span>HOW TO PLAY</span> <span class="btn-arrow">+</span>
+            </button>
+          </div>
+
+          <div class="home-meta">
+            <a href="#leaderboard" class="text-link">VIEW LEADERBOARD →</a>
+            <button type="button" id="btn-flip" class="flip-hint">⟳ CLICK ANYWHERE TO FLIP</button>
+            <div class="home-stats">
+              <div class="stat-chip"><strong>60s</strong><span>TO ESCAPE</span></div>
+              <div class="stat-sep"></div>
+              <div class="stat-chip"><strong>03</strong><span>DIFFICULTIES</span></div>
+              <div class="stat-sep"></div>
+              <div class="stat-chip"><strong>2.5D</strong><span>PIXEL MAZE</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-hero">
+          <div class="hero-card">
+            <div class="hero-card-bar">
+              <span>SECTOR 01 // MAZE PREVIEW</span>
+              <span class="hero-live">● LIVE</span>
+            </div>
+            <canvas id="hero-canvas" width="384" height="320" aria-label="Animated retro 2.5D maze preview"></canvas>
+            <div class="hero-card-foot">
+              <span>NO MAP. ONE CHANCE.</span>
+              <span>18° 32' N / 73° 51' E</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-bleed retro ticker marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>THINK FAST ★ MOVE SMART ★ ESCAPE FASTER ★ GRAB THE KEYS ★ BEAT THE CLOCK ★&nbsp;</span>
+          <span>THINK FAST ★ MOVE SMART ★ ESCAPE FASTER ★ GRAB THE KEYS ★ BEAT THE CLOCK ★&nbsp;</span>
+          <span>THINK FAST ★ MOVE SMART ★ ESCAPE FASTER ★ GRAB THE KEYS ★ BEAT THE CLOCK ★&nbsp;</span>
+          <span>THINK FAST ★ MOVE SMART ★ ESCAPE FASTER ★ GRAB THE KEYS ★ BEAT THE CLOCK ★&nbsp;</span>
+        </div>
+      </div>
+      </div><!-- /flip-front -->
+
+      <!-- Back side of the home page -->
+      <div id="flip-back" class="flip-face flip-back" inert>
+        <div class="makeathon-card">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOU FOUND THE OTHER SIDE</div>
+          <h2 class="section-title">MAKEATHON <span class="accent-cyan">9.0</span></h2>
+          <p class="tagline">This game is just the warm-up. The real challenge is over here.</p>
+          <a class="btn btn-primary btn-lg" href="https://makeathon9.mlsctiet.com/" target="_blank" rel="noopener noreferrer">
+            <span>VISIT MAKEATHON SITE</span> <span class="btn-arrow">↗</span>
+          </a>
+          <button type="button" id="btn-flip-back" class="btn btn-ghost">⟲ BACK TO GAME</button>
+        </div>
+      </div>
+      </div><!-- /flip-card -->
+      </div><!-- /flip-scene -->
+    </section>
+
+    <!-- ==================== SETUP VIEW ==================== -->
+    <section id="view-setup" class="view" aria-label="Player Setup">
+      <div class="panel-wrap">
+        <div class="panel-nav">
+          <a href="#home" class="back-link">← BACK</a>
+          <span class="panel-step">01 / PLAYER SETUP</span>
+        </div>
+
+        <h2 class="section-title">MAKE YOUR ENTRANCE<span class="accent-gold">.</span></h2>
+
+        <div class="setup-grid">
+          <div class="setup-block">
+            <label class="field-label">CHOOSE YOUR RUNNER</label>
+            <div id="runner-grid" class="runner-grid" role="radiogroup" aria-label="Choose your runner"></div>
+          </div>
+
+          <div class="setup-block">
+            <label for="nickname" class="field-label">YOUR NICKNAME</label>
+            <input
+              id="nickname"
+              type="text"
+              class="text-input"
+              maxlength="16"
+              placeholder="PIXEL_RUNNER"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <p id="nickname-hint" class="field-hint">3–16 chars: letters, numbers, _ or -</p>
+
+            <label class="field-label mt-md">DIFFICULTY</label>
+            <div id="difficulty-grid" class="difficulty-grid" role="radiogroup" aria-label="Difficulty">
+              <button type="button" class="diff-card selected" data-diff="easy">
+                <span class="diff-name">EASY</span>
+                <span class="diff-desc">17×17 · 60s · 2 Keys · 1 Guardian</span>
+              </button>
+              <button type="button" class="diff-card" data-diff="medium">
+                <span class="diff-name">MEDIUM</span>
+                <span class="diff-desc">19×19 · 70s · 3 Keys · 2 Guardians</span>
+              </button>
+              <button type="button" class="diff-card" data-diff="tough">
+                <span class="diff-name">TOUGH</span>
+                <span class="diff-desc">21×21 · 80s · 4 Keys · 3 Guardians · Fog</span>
+              </button>
+            </div>
+
+            <div class="setup-actions">
+              <button type="button" id="btn-start-run" class="btn btn-primary btn-lg">
+                <span>ENTER THE MAZE</span> <span class="btn-arrow">↗</span>
+              </button>
+              <button type="button" id="btn-setup-sound" class="btn btn-ghost" aria-pressed="true">
+                SFX: ON
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PLAY VIEW ==================== -->
+    <section id="view-play" class="view" aria-label="Active Gameplay">
+      <div class="play-hud">
+        <div class="hud-left">
+          <span id="hud-diff" class="badge">EASY</span>
+          <canvas id="hud-avatar" width="32" height="32" class="hud-avatar" aria-hidden="true"></canvas>
+          <span id="hud-name" class="hud-name">RUNNER</span>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-label">TIME</span>
+            <span id="hud-time" class="hud-value time-ok">60.0s</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">MOVES</span>
+            <span id="hud-moves" class="hud-value">000</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">KEYS</span>
+            <span id="hud-keys" class="hud-value accent-gold">0/1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-layout">
+        <div class="maze-stage">
+          <div class="maze-topbar">
+            <span id="hud-exit-status" class="exit-pill locked">GATE HIDDEN</span>
+            <div class="hp-wrap" aria-label="Health">
+              <span class="hp-label">HP</span>
+              <div class="hp-track"><div id="hud-hp-fill" class="hp-fill" style="width:100%"></div></div>
+              <span id="hud-hp-text" class="hp-text">100</span>
+            </div>
+            <span id="hud-shield-status" class="shield-pill hidden">SHIELD</span>
+            <span id="hud-speed-status" class="speed-pill hidden">BOOST 4.0s</span>
+            <span id="hud-run-id" class="run-id">RUN #001</span>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="game-canvas" width="576" height="576" tabindex="0" aria-label="Maze game board"></canvas>
+            <div id="pause-overlay" class="pause-overlay hidden" role="dialog" aria-label="Game Paused">
+              <h3 class="pixel-sub">PAUSED</h3>
+              <p>Timer is stopped.</p>
+              <div class="pause-actions">
+                <button type="button" id="btn-resume" class="btn btn-primary">RESUME</button>
+                <button type="button" id="btn-quit-confirm" class="btn btn-danger">QUIT RUN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="maze-legend">
+            <span class="legend-item"><span class="legend-swatch sw-you"></span> YOU</span>
+            <span class="legend-item"><span class="legend-swatch sw-key"></span> KEY</span>
+            <span class="legend-item"><span class="legend-swatch sw-boost"></span> SPEED</span>
+            <span class="legend-item"><span class="legend-swatch sw-shield"></span> SHIELD</span>
+            <span class="legend-item"><span class="legend-swatch sw-heal"></span> HEAL</span>
+            <span class="legend-item"><span class="legend-swatch sw-enemy"></span> GUARDIAN</span>
+            <span class="legend-item"><span class="legend-swatch sw-exit"></span> EXIT</span>
+            <span id="legend-ping" class="legend-item hidden"><span class="legend-swatch sw-ping"></span> EXIT PING</span>
+          </div>
+        </div>
+
+        <!-- Mobile Touch Controls (shown directly below maze on narrow screens) -->
+        <div class="touch-pad" aria-label="Touch controls">
+          <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move up">▲</button>
+          <div class="dpad-mid">
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move left">◀</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move down">▼</button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move right">▶</button>
+          </div>
+        </div>
+
+        <aside class="play-sidebar">
+          <div class="side-card">
+            <h3 class="side-title">OBJECTIVE</h3>
+            <p id="side-objective" class="side-text">Grab the golden key to unlock the exit portal, then escape before 60.0s runs out!</p>
+          </div>
+
+          <div class="side-card desktop-only">
+            <h3 class="side-title">CONTROLS</h3>
+            <div class="keycap-diagram" aria-hidden="true">
+              <div class="key-row"><kbd>↑</kbd></div>
+              <div class="key-row"><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+              <p class="side-micro">or WASD · <kbd>P</kbd>/<kbd>Esc</kbd> Pause</p>
+            </div>
+          </div>
+
+          <div class="side-actions">
+            <button type="button" id="btn-pause" class="btn btn-secondary btn-block">⏸ PAUSE</button>
+            <button type="button" id="btn-quit" class="btn btn-ghost btn-block">↶ QUIT RUN</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT VIEW ==================== -->
+    <section id="view-result" class="view" aria-label="Run Result">
+      <div class="result-card">
+        <canvas id="result-sprite" width="64" height="64" class="result-sprite" aria-hidden="true"></canvas>
+        <div id="result-badge" class="badge">EASY · ESCAPED</div>
+        <h2 id="result-title" class="section-title">ESCAPED<span class="accent-cyan">!</span></h2>
+        <p id="result-sub" class="result-sub">You beat the clock and made the leaderboard.</p>
+
+        <div class="result-stats">
+          <div class="r-stat">
+            <span>TIME</span>
+            <strong id="res-time">18.4s</strong>
+          </div>
+          <div class="r-stat">
+            <span>MOVES</span>
+            <strong id="res-moves">042</strong>
+          </div>
+          <div class="r-stat">
+            <span>SCORE</span>
+            <strong id="res-score" class="accent-gold">1420</strong>
+          </div>
+        </div>
+
+        <div class="cta-row center">
+          <button type="button" id="btn-play-again" class="btn btn-primary">
+            <span>PLAY AGAIN</span> <span class="btn-arrow">↗</span>
+          </button>
+          <button type="button" id="btn-change-setup" class="btn btn-secondary">
+            CHANGE SETUP
+          </button>
+        </div>
+        <div class="result-links">
+          <a href="#leaderboard" class="text-link">VIEW LEADERBOARD →</a>
+          <a href="#home" class="text-link muted">BACK TO HOME</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEADERBOARD VIEW ==================== -->
+    <section id="view-leaderboard" class="view" aria-label="Leaderboard">
+      <div class="panel-wrap">
+        <div class="panel-nav">
+          <a href="#home" class="back-link">← BACK</a>
+          <span class="panel-step">LOCAL DEMO · TOP 10</span>
+        </div>
+
+        <div class="lb-head">
+          <h2 class="section-title">TOP RUNNERS<span class="accent-cyan">.</span></h2>
+          <div class="filter-tabs" role="tablist" aria-label="Filter leaderboard by mode">
+            <button type="button" class="tab-btn active" data-filter="all">OVERALL</button>
+            <button type="button" class="tab-btn" data-filter="easy">EASY</button>
+            <button type="button" class="tab-btn" data-filter="medium">MEDIUM</button>
+            <button type="button" class="tab-btn" data-filter="tough">TOUGH</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>RANK</th>
+                <th>PLAYER</th>
+                <th>MODE</th>
+                <th>TIME</th>
+                <th>MOVES</th>
+                <th>SCORE</th>
+              </tr>
+            </thead>
+            <tbody id="lb-body"></tbody>
+          </table>
+        </div>
+
+        <div class="lb-foot">
+          <div class="lb-foot-left">
+            <button type="button" id="btn-reset-lb" class="btn btn-ghost">RESET LEADERBOARD</button>
+            <button type="button" id="btn-org-mode" class="btn btn-ghost">PIXEL MODE</button>
+          </div>
+          <button type="button" id="btn-lb-play" class="btn btn-primary">TAKE YOUR SHOT →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== HOW TO PLAY MODAL ==================== -->
+  <div id="modal-how" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+    <div class="modal-backdrop" id="modal-how-bg"></div>
+    <div class="modal-box">
+      <button type="button" id="btn-close-how" class="modal-close" aria-label="Close">×</button>
+      <div class="eyebrow">QUICK BRIEFING · 60 SECONDS</div>
+      <h2 id="how-title" class="section-title sm">THREE STEPS. ONE WAY OUT.</h2>
+
+      <ol class="how-steps">
+        <li>
+          <span class="step-num">01</span>
+          <div>
+            <strong>Collect All Keys</strong>
+            <p>Easy has 2 keys (60s), Medium has 3 (70s), Tough has 4 (80s) with fog-of-war. The exit gate stays hidden until all keys are collected.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div>
+            <strong>Use Boosters &amp; Manage HP</strong>
+            <p>Speed (cyan), Shield (green, blocks 1 hit), and Heal (pink, +35 HP). Walls deal -5 HP; Guardians deal -35 HP, slow you, and deduct time &amp; score.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div>
+            <strong>Beat the Clock</strong>
+            <p>Use Arrow keys, WASD, or the mobile D-pad. Toggle <strong>PIXEL CRT</strong> in the header for full arcade nostalgia!</p>
+          </div>
+        </li>
+      </ol>
+
+      <button type="button" id="btn-how-play" class="btn btn-primary btn-block">
+        GOT IT — LET'S PLAY ↗
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== ORGANIZER MODAL (PIXEL MODE, PIN: 0000) ==================== -->
+  <div id="modal-org" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="org-title">
+    <div class="modal-backdrop" id="modal-org-bg"></div>
+    <div class="modal-box">
+      <button type="button" id="btn-close-org" class="modal-close" aria-label="Close">×</button>
+      <div class="eyebrow">ORGANIZER ACCESS · PIXEL MODE</div>
+      <h2 id="org-title" class="section-title sm">ADD LEADERBOARD ENTRY</h2>
+
+      <div id="org-pin-step">
+        <label for="org-pin" class="field-label">ENTER PIN</label>
+        <input id="org-pin" type="password" class="text-input" maxlength="8" placeholder="••••" autocomplete="off" />
+        <p id="org-pin-err" class="field-hint"></p>
+        <button type="button" id="btn-org-unlock" class="btn btn-primary btn-block mt-md">UNLOCK</button>
+      </div>
+
+      <div id="org-form-step" class="hidden">
+        <label for="org-name" class="field-label">PLAYER NAME</label>
+        <input id="org-name" type="text" class="text-input" maxlength="16" placeholder="PLAYER_01" />
+
+        <label class="field-label mt-md">RUNNER EMOJI</label>
+        <div id="org-emoji-grid" class="emoji-grid"></div>
+
+        <div class="org-row">
+          <div>
+            <label for="org-mode" class="field-label">MODE</label>
+            <select id="org-mode" class="text-input">
+              <option value="easy">EASY</option>
+              <option value="medium">MEDIUM</option>
+              <option value="tough">TOUGH</option>
+            </select>
+          </div>
+          <div>
+            <label for="org-time" class="field-label">TIME (s)</label>
+            <input id="org-time" type="number" step="0.1" min="0.1" class="text-input" value="25.0" />
+          </div>
+        </div>
+
+        <div class="org-row">
+          <div>
+            <label for="org-moves" class="field-label">MOVES</label>
+            <input id="org-moves" type="number" min="1" class="text-input" value="48" />
+          </div>
+          <div>
+            <label for="org-score" class="field-label">SCORE</label>
+            <input id="org-score" type="number" min="0" class="text-input" value="1500" />
+          </div>
+        </div>
+
+        <button type="button" id="btn-org-add" class="btn btn-primary btn-block mt-md">ADD TO LEADERBOARD</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
